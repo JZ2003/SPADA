@@ -1,20 +1,20 @@
 from collections import defaultdict, namedtuple
 from concurrent.futures import ThreadPoolExecutor
-from distribution import build_distribution_dict_for_str_features, build_precision_dict_for_num_features, pro_distribution_in_conditions, sample_from_dict
-from gmm import estimate_gmm_probabilities, estimate_initiate_pro_distribution_for_num_features, safe_kde, estimate_conditional_distribution_KDE
-from graph import build_graph_from_LLM_response, build_graph, remove_cycles, generate_dependencies
+from SPADA.distribution import build_distribution_dict_for_str_features, build_precision_dict_for_num_features, pro_distribution_in_conditions, sample_from_dict
+from SPADA.gmm import estimate_gmm_probabilities, estimate_initiate_pro_distribution_for_num_features, safe_kde, estimate_conditional_distribution_KDE
+from SPADA.graph import build_graph_from_LLM_response, build_graph, remove_cycles, generate_dependencies
 from joblib import Parallel, delayed
-from lookup import filter_rows_by_column_for_str_features, filter_rows_by_column_for_num_features
+from SPADA.lookup import filter_rows_by_column_for_str_features, filter_rows_by_column_for_num_features
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 from nflows.flows import Flow
 from nflows.distributions import StandardNormal
 from nflows.transforms import AffineCouplingTransform, ReversePermutation, CompositeTransform
-from nf import SwiGLU, ContextNet, nearest_valid_value, predict 
+from SPADA.nf import SwiGLU, ContextNet, nearest_valid_value, predict 
 import pandas as pd
 import random
-from str_num import is_number_regex, number_type_key
+from SPADA.str_num import is_number_regex, number_type_key
 from scipy.stats import gaussian_kde
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler, LabelEncoder
 from sklearn.pipeline import make_pipeline
@@ -24,8 +24,8 @@ import time
 from tqdm import tqdm
 import torch
 import torch.nn as nn
-from topological_sort import topological_layers_from_dag
-from utils import extract_keys, check_keys, save_to_csv, reverse_dependency_dict
+from SPADA.topological_sort import topological_layers_from_dag
+from SPADA.utils import extract_keys, check_keys, save_to_csv, reverse_dependency_dict
 
 class SPADA:
     def __init__(self, patient=500, epoch=5000):

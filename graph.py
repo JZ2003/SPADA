@@ -1,5 +1,5 @@
 import networkx as nx
-from utils import extract_keys, check_keys
+from SPADA.utils import extract_keys, check_keys
 from scipy.sparse.linalg import eigs
 import cvxpy as cp
 
